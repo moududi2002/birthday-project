@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export const U = { uNight: { value: 0 }, uT: { value: 0 }, uFocus: { value: 8 }, uCut: { value: 1 }, uRim: { value: new THREE.Color('#ffc9a0') } };
 const CUT = `
   { float cz = vViewPosition.z, cr = length(vViewPosition.xy) / max(cz, .01); if (uCut > .5 && cz < uFocus * .70) { float k = smoothstep(.20, .42, cr) + smoothstep(uFocus * .58, uFocus * .70, cz) ;
-    vec2 b = mod(floor(gl_FragCoord.xy), 4.); float m = mod(b.x * 8. + b.y * 5. + mod(b.x, 2.) * 3. + b.y * b.x * 2., 16.) / 16.; if (k < m + .03) discard; } }`;
+    k = min(k, smoothstep(.20, .46, cz / uFocus)); vec2 b = mod(floor(gl_FragCoord.xy), 4.); float m = mod(b.x * 8. + b.y * 5. + mod(b.x, 2.) * 3. + b.y * b.x * 2., 16.) / 16.; if (k < m + .03) discard; } }`;
 type Opt = { rough?: number; wind?: number; cut?: boolean; glow?: number; rim?: number; side?: THREE.Side; flat?: boolean };
 /** matte clay with a soft coloured rim; anything between the camera and the subject dissolves instead of blocking the view */
 export function clay(o: Opt = {}) {

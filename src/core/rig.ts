@@ -6,7 +6,7 @@ export class Rig {
   at = new THREE.Vector3(0, 1, 0); th = 0; ph = 1.1; d = 20; min = 3; max = 26; vt = 0; vp = 0; idle = 0; auto = 0.05; locked = false; touched = false; ground: (x: number, z: number) => number = () => -9; private zoom = 1; private zt = 1; private tw: gsap.core.Timeline | null = null; shake = 0; private look = new THREE.Vector3(); intro = 0;
   constructor(public cam: THREE.PerspectiveCamera) {}
   /** portrait phones need to stand further back to see the same width */
-  get fit() { const a = this.cam.aspect; return a < 1 ? 1 + (1 - a) * 0.75 : 1; }
+  get fit() { const a = this.cam.aspect; return a < 1 ? 1 + (1 - a) * 0.92 : 1; }
   go(v: View, d = 2, ease = 'power2.inOut') {
     this.tw?.kill(); this.idle = 0; this.vt = this.vp = 0; if (v.min) this.min = v.min; if (v.max) this.max = v.max; let th = v.th ?? this.th; if (v.th !== undefined) { const two = Math.PI * 2; th = this.th + ((((v.th - this.th) % two) + two * 1.5) % two) - Math.PI; if (v.way && Math.sign(th - this.th) !== v.way) th += v.way * two; }
     const t = gsap.timeline(); this.tw = t; if (!d) { this.at.set(...v.at); this.th = th; this.ph = v.ph ?? this.ph; this.d = v.d ?? this.d; this.zoom = this.zt = 1; return t; }

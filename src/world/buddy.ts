@@ -6,7 +6,7 @@ import type { Look } from './face';
 import { height, SPOT } from './layout';
 /** what the feet stand on: grass, the gazebo floor or the music-box stage */
 export const stage = { v: 0 };
-export const floor = (x: number, z: number) => { const h = height(x, z), r = Math.hypot(x, z), c = Math.hypot(x - SPOT.cake[0], z - SPOT.cake[1]); if (r < 2.1) return Math.max(h, height(0, 0) - 0.21 + 0.21 * stage.v + 0.206); if (c < 2.05) return height(...SPOT.cake) + 0.18 * Math.min(1, (2.05 - c) / 0.12); return h; };
+export const floor = (x: number, z: number) => { const h = height(x, z), r = Math.hypot(x, z), c = Math.hypot(x - SPOT.cake[0], z - SPOT.cake[1]); if (r < 2.1) return Math.max(h, height(0, 0) - 0.3 + 0.3 * stage.v + 0.206); if (c < 2.05) return height(...SPOT.cake) + 0.18 * Math.min(1, (2.05 - c) / 0.12); return h; };
 export const LOOKS: Record<'tara' | 'megh', Look> = { tara: { female: true, iris: '#a8563f', line: '#3a1f2b', lip: '#b84f5c' }, megh: { female: false, iris: '#3f6ea5', line: '#1d2540', lip: '#2d3a5c' } };
 /** a character that can stroll over the island and knows how to feel things */
 export class Buddy extends Character {
